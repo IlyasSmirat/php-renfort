@@ -15,9 +15,9 @@
             $reference = $_POST['reference'];
             $prix_jour = $_POST['prix_jour'];
 
-            $erreur = validerVelo($modele, $reference, $prix_jour);
+            $errors = error($modele, $reference, $prix_jour);
 
-            if(!$erreur){
+            if(empty($errors)){
             $sql = 'INSERT INTO velos (modele, reference, prix_jour)
                             VALUES (:modele,
                                     :reference,
@@ -30,13 +30,13 @@
                 'reference' => $reference,
                 'prix_jour' => $prix_jour
             ]);
-
-            header('Location: velo.php');
-            exit;
             
             }
             else{
-                echo 'vous avez' . ' ' . $erreur . ' ' . 'erreurs';
+                echo 'vous avez' . ' ' . count($errors) . ' ' . 'erreurs';
+                foreach ($errors as $message) {
+                    echo '<p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
+                }
             }
             }
             }
@@ -48,7 +48,7 @@
 
             $stmtAfficher->execute();
 
-            $velos = $stmtAfficher->fetchAll(PDO::FETCH_ASSOC);77
+            $velos = $stmtAfficher->fetchAll(PDO::FETCH_ASSOC);
 
             ?>
 
@@ -62,11 +62,11 @@
 <body>
     <form action="velo.php" method="POST">
         <label>Modèle</label>
-        <input name="modele" type="text">
+        <input name="modele" type="text" value="<?= htmlspecialchars($modele ?? '', ENT_QUOTES, 'UTF-8');?>">
         <label>Réference</label>
-        <input name="reference" type="text">
+        <input name="reference" type="text" value="<?= htmlspecialchars($reference ?? '', ENT_QUOTES, 'UTF-8');?>">
         <label>Prix jour</label>
-        <input name="prix_jour" type="text">
+        <input name="prix_jour" type="text" value="<?= htmlspecialchars($prix_jour ?? '', ENT_QUOTES, 'UTF-8'); ?>">
         <button type="submit">Ajouter</button>
     </form>
     <table border ="1">

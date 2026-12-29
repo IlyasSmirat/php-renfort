@@ -7,19 +7,18 @@ function db() {
     return $pdo;
 }
 
-
-function validerVelo($modele, $reference, $prix){
-    $errorCount = 0;
-    if(strlen($modele) > 40
+function error($modele, $reference, $prix){
+    $errors = [];
+     if(strlen($modele) > 40
         || strlen($modele) < 2){
-            $errorCount += 1;      
+            $errors[] = 'Le modele doit étre entre 2 et 40 charactères.';
         }
     if(!preg_match('/^VEL-[0-9]{3}$/', $reference)){
-        $errorCount += 1;
+        $errors[] = 'Réference doit étre en sous form de "VEL-???".';
     }
     if(!is_numeric($prix) || $prix > 50000 || $prix < 1000){
-        $errorCount += 1;
+        $errors[] = 'Le prix doit étre validé entre 1000 et 50000 centimes.';
     }
-    return $errorCount;
+    return $errors;
 }
 
