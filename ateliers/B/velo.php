@@ -6,10 +6,7 @@
     $velos = [];
 
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
-        if(isset($_POST['modele'], $_POST['reference'], $_POST['prix_jour'])
-            && !empty($_POST['modele'])
-        && !empty($_POST['reference'])
-        && !empty($_POST['prix_jour']))
+        if(isset($_POST['modele'], $_POST['reference'], $_POST['prix_jour']))
         {
             $modele = $_POST['modele'];
             $reference = $_POST['reference'];
@@ -32,9 +29,10 @@
             ]);
             
             }
-            else{
-                echo 'vous avez' . ' ' . count($errors) . ' ' . 'erreurs';
-                foreach ($errors as $message) {
+            else if(!empty($errors)){
+            
+            echo 'vous avez' . ' ' . count($errors) . ' ' . 'erreurs';
+            foreach ($errors as $message) {
                     echo '<p>' . htmlspecialchars($message, ENT_QUOTES, 'UTF-8') . '</p>';
                 }
             }
