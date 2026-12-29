@@ -8,13 +8,16 @@
     if($_SERVER['REQUEST_METHOD'] === 'POST'){
         if(isset($_POST['modele'], $_POST['reference'], $_POST['prix_jour'])
             && !empty($_POST['modele'])
-            && !empty($_POST['reference'])
-            && !empty($_POST['prix_jour']))
+        && !empty($_POST['reference'])
+        && !empty($_POST['prix_jour']))
         {
             $modele = $_POST['modele'];
             $reference = $_POST['reference'];
             $prix_jour = $_POST['prix_jour'];
 
+            $erreur = validerVelo($modele, $reference, $prix_jour);
+
+            if(!$erreur){
             $sql = 'INSERT INTO velos (modele, reference, prix_jour)
                             VALUES (:modele,
                                     :reference,
@@ -30,7 +33,11 @@
 
             header('Location: velo.php');
             exit;
-
+            
+            }
+            else{
+                echo 'vous avez' . ' ' . $erreur . ' ' . 'erreurs';
+            }
             }
             }
             $sqlAfficher = 'SELECT * FROM velos
@@ -41,7 +48,8 @@
 
             $stmtAfficher->execute();
 
-            $velos = $stmtAfficher->fetchAll(PDO::FETCH_ASSOC);
+            $velos = $stmtAfficher->fetchAll(PDO::FETCH_ASSOC);77
+
             ?>
 
 <!DOCTYPE html>
